@@ -1,4 +1,21 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "catalogue": {
+      "owner": "chat-placeholder-20261203-0637",
+      "workstream": "catalogue",
+      "issue": null,
+      "pr": null,
+      "surfaces": [
+        "e2e/product-placeholder.spec.js",
+        "src/components/OptimizedBeerCard.jsx",
+        "src/components/ProductBeerImage.jsx",
+        "src/lib/beerAppearance.js",
+        "src/lib/beerAppearance.test.js",
+        "src/pages/BeerDetails.jsx"
+      ],
+      "acquiredAt": "2026-12-02T19:38:17.378Z",
+      "expiresAt": "2026-12-02T20:08:17.378Z"
+    }
+  }
 }
