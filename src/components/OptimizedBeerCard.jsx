@@ -3,12 +3,11 @@ import { FiArrowRight } from 'react-icons/fi'
 import { Link } from '../lib/router.jsx'
 import SafeIcon from '../common/SafeIcon.jsx'
 
-const FALLBACK_IMAGE = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480"%3E%3Crect width="640" height="480" fill="%23fef3c7"/%3E%3Ctext x="320" y="250" text-anchor="middle" font-family="sans-serif" font-size="42" fill="%2392400e"%3EPourfolio%3C/text%3E%3C/svg%3E'
+import ProductBeerImage from './ProductBeerImage.jsx'
 
 const OptimizedBeerCard = memo(function OptimizedBeerCard({ product }) {
   const category = product.declared_category || product.category?.category_name || 'Beer'
   const producer = product.producer?.producer_name || 'Producer not recorded'
-  const hasProductImage = Boolean(product.product_image)
 
   return (
     <article>
@@ -17,9 +16,9 @@ const OptimizedBeerCard = memo(function OptimizedBeerCard({ product }) {
         className="group block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
       >
         <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow group-hover:shadow-md">
-          <img
-            src={product.product_image || FALLBACK_IMAGE}
-            alt={hasProductImage ? `${product.product_name} by ${producer}` : ''}
+          <ProductBeerImage
+            product={product}
+            alt={`${product.product_name} by ${producer}`}
             loading="lazy"
             className="aspect-[4/3] w-full bg-amber-50 object-cover"
           />
