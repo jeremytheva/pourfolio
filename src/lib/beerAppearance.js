@@ -29,7 +29,7 @@ export function beerAppearance(product) {
 // Only same-origin paths and credential-free HTTPS URLs are eligible. This is
 // a display guard, not proof that a URL belongs to an approved brewery asset.
 export function safeBeerImageSource(value) {
-  if (typeof value !== 'string' || !value.trim() || value.length > 2048 || /[\u0000-\u001f\u007f\\]/u.test(value)) return null
+  if (typeof value !== 'string' || !value.trim() || value.length > 2048 || [...value].some((character) => character === '\\' || character.codePointAt(0) < 32 || character.codePointAt(0) === 127)) return null
   const source = value.trim()
   if (source.startsWith('/') && !source.startsWith('//')) return source
   try {
