@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "claims": {}
+  "claims": {
+    "catalogue": {
+      "owner": "chat-placeholder-repair-20261204",
+      "workstream": "catalogue",
+      "issue": 757,
+      "pr": 759,
+      "surfaces": [
+        "e2e/catalogue-card-metadata.spec.js",
+        "e2e/product-placeholder.spec.js",
+        "src/components/ProductBeerImage.jsx"
+      ],
+      "acquiredAt": "2026-12-03T14:46:32.146Z",
+      "expiresAt": "2026-12-03T15:16:32.146Z"
+    }
+  }
 }
