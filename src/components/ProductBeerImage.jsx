@@ -12,7 +12,7 @@ function GlassIllustration({ product, logoUrl }) {
   const fill = (key) => 'url(#' + id + '-' + key + ')'
   return (
     <svg viewBox="0 0 320 320" className="block h-full w-full" preserveAspectRatio="xMidYMid meet"
-      role="img" aria-label="Illustrated beer glass; colour estimated from style" data-beer-palette={colour.key}>
+      aria-hidden="true" focusable="false" data-beer-palette={colour.key}>
       <defs>
         <linearGradient id={id + '-beer'} x1="0" x2="1" y1="0" y2="0">
           <stop offset="0" stopColor={colour.deep} />

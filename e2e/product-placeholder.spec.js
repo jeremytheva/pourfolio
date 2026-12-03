@@ -36,3 +36,33 @@ test('real image wins and failed image recovers to the glass', async ({ page }) 
   await expect(page.locator('[data-beer-palette="golden"]')).toBeVisible()
   await expect(page.getByRole('img', { name: 'Ace packaging' })).toHaveCount(0)
 })
+
+test('broken catalogue image falls back without adding a misleading accessible image', async ({ page }) => {
+  await page.route('**/test-broken-beer.svg', (route) => route.fulfill({ status: 404, body: 'not found' }))
+  await page.route('**/api/nocodebackend/catalog/products?**', (route) => route.fulfill({
+    json: { items: [{ ...product, product_image: '/test-broken-beer.svg' }], page: 1, pageSize: 24, total: 1, totalPages: 1 }
+  }))
+  await page.goto('/home')
+  const card = page.locator('article').filter({ hasText: 'Ace' })
+  await expect(card.locator('[data-beer-palette="golden"]')).toBeVisible()
+  await expect(card.getByRole('img')).toHaveCount(0)
+  await expect(card.getByRole('link', { name: /Ace.*Rocky Ridge Brewing/i })).toBeVisible()
+})
+
+test('glass remains visible and fits catalogue and details at a mobile viewport', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/home')
+  const glass = page.locator('[data-beer-palette="golden"]').first()
+  await expect(glass).toBeVisible()
+  const bounds = await glass.boundingBox()
+  expect(bounds.width).toBeGreaterThan(100)
+  expect(bounds.height).toBeGreaterThan(100)
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(390)
+  await testInfo.attach('mobile-catalogue-placeholder', { body: await glass.screenshot(), contentType: 'image/png' })
+  await page.goto('/products/4')
+  await expect(glass).toBeVisible()
+  const detailBounds = await glass.boundingBox()
+  expect(detailBounds.height).toBeGreaterThan(100)
+  expect(detailBounds.x + detailBounds.width).toBeLessThanOrEqual(390)
+  await testInfo.attach('mobile-detail-placeholder', { body: await glass.screenshot(), contentType: 'image/png' })
+})
